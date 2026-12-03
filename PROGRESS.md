@@ -1,10 +1,19 @@
 # VR Lab + Claude: where we are
 
-Last updated: 2026-11-23
+Last updated: 2026-12-03
 
 ## Next session (start here)
 
 Week 1 of the project plan is done, and the classroom network works on the school computer (see *Classroom network* below).
+
+**2026-12-03 (school computer), what changed:**
+- **Proxy tests (PR #36):** `vr-lab-proxy/tests/`: 25 offline tests (free, no network) and `live_check.py` for a running proxy (`--spend` uses API credit). Run the offline tests after any proxy change; steps in the proxy README's *Tests* section. Tested on the school computer only, which has `anthropic` 2.10 (it uses `httpx2`; the tests handle both). **Not yet run on the laptop or the demo laptop:** pull, then run the offline tests there once.
+- **Public repo sync (PRs #37, #38; the public repo's PR #1):** the shared files are now identical to github.com/JessieRoeder/vr-physics-lab, and private details live only in `PRIVATE.md` (new) and this file. Publish with `tools/public-sync/publish-public.ps1` (steps in `tools/public-sync/README.md`). The public repo matched this one after its PR #1. Its local copy (`..\vr-physics-lab`) exists only on the school computer; on another computer the script clones it on first run, then add it in GitHub Desktop. Not yet run anywhere but the school computer.
+- **Workshop guide:** `workshop/lab-guide.md` and `instructor-notes.md` are now the only copy. The Claude Doc is marked as moved and no longer updated. Challenge 1 now uses *System Prompt Override*, a fix first made in the public repo.
+- **Public `DEVLOG.md` is behind:** it's public-only, so publishing never updates it. The dev log rows since it was made (the project plan's) still need a cleaned-up copy there, in a sync branch.
+- **School computer leftovers:** 18 files Unity rewrote (XR template prefabs, URP configs, project settings) are uncommitted there. They're unrelated churn: leave them out of commits.
+
+**Still open from before:** restart the proxy on the school computer and the demo laptop so they use the Whisper hint (PR #35); 6 headsets still have the Nov 19 build (see *Headsets* below); the student trial.
 
 **Up next: the student trial** (19 students, 1st period). Everything for it is in the Student trial kit: https://claude.ai/artifact/9KMFPMNATPA6Hqst1AW1yB (an observation sheet to print, and a school computer checklist).
 
