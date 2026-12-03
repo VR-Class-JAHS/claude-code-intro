@@ -1,0 +1,4 @@
+# Paths the public repo keeps as they are there: a publish never changes or removes them.
+# PROGRESS.md and DEVLOG.md are public, cleaned-up versions of private notes; edit them in the public repo.
+PROGRESS.md
+DEVLOG.md

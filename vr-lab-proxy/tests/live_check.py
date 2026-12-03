@@ -12,7 +12,7 @@ With --spend, also two real Claude calls (a few cents at most):
 Run from vr-lab-proxy while the proxy is running:
     .venv\\Scripts\\python tests\\live_check.py
     .venv\\Scripts\\python tests\\live_check.py --spend
-    .venv\\Scripts\\python tests\\live_check.py --url http://192.168.1.20:8000   (another computer's proxy)
+    .venv\\Scripts\\python tests\\live_check.py --url http://<proxy computer's IP>:8000   (another computer's proxy)
 
 The token comes from .env (PROXY_TOKEN) and is never printed. Exit code 0 means every check passed.
 """

@@ -29,7 +29,7 @@ namespace ClaudeLab
         [Tooltip("Ignore announcements whose timestamp is further than this from the headset's clock (seconds).")]
         public int maxClockDifferenceSeconds = 300;
 
-        /// <summary>e.g. "http://192.168.1.161:8000", or null if nothing found yet. Safe to read from any thread.</summary>
+        /// <summary>e.g. "http://<proxy computer's IP>:8000", or null if nothing found yet. Safe to read from any thread.</summary>
         public string DiscoveredUrl => Volatile.Read(ref _discoveredUrl);
 
         string _discoveredUrl;

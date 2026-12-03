@@ -1,0 +1,4 @@
+# Paths in this repo that are never published (files or whole folders), one per line.
+PRIVATE.md
+PROGRESS.md
+tools/public-sync
