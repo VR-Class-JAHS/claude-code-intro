@@ -4,8 +4,8 @@ A Unity VR physics lab (Meta Quest 3/3S) where a Claude-powered assistant sets u
 
 ## Read first
 - `PROGRESS.md`: what works, what's tested, how to start a session, next steps. Start with its "Next session" section.
-- `PRIVATE.md` (private repo only): links to the project plan and student trial kit, the names of the school's network and servers, and how to publish to the public repo.
-- Dev log: one entry per working session: what was built, where Claude Code helped, where the developer stepped in, and what broke. Add an entry as work lands. In the public repo it's `DEVLOG.md`; in the private repo it's the project plan (see `PRIVATE.md`).
+- `PRIVATE.md`, if present (it's kept out of the public copy): links to the project plan and student trial kit, the names of the school's network and servers, and how to publish the public copy.
+- Dev log: one entry per working session: what was built, where Claude Code helped, where the developer stepped in, and what broke. Add an entry as work lands. It's `DEVLOG.md`, or, where `PRIVATE.md` exists, the project plan it links to.
 - `workshop/`: the workshop's lab guide, instructor notes and answer file. These markdown files are the only copy: keep the guide in step with the code when tools or settings change.
 
 ## Layout
@@ -31,7 +31,7 @@ A Unity VR physics lab (Meta Quest 3/3S) where a Claude-powered assistant sets u
 - After Play mode the scene sometimes shows unsaved changes nobody made (*Driving RectTransform*, Unity's UI layout). **Don't Save** is safe; the `play_mode` tool won't enter Play mode until they're cleared.
 - On the school computer, git isn't on the command line and only GitHub Desktop is signed in to GitHub: use GitHub Desktop's git, and let the user publish branches and open PRs there.
 - At school, Claude Code only reaches Anthropic while the NetBird exit node is on, or on the user's phone hotspot. Never ask the user to turn it off or switch networks mid-session to test something: the session loses its connection. To test another network, leave a script running that waits for the switch and records results to a file, then read it once the user is back (see *Classroom network* in `PROGRESS.md`).
-- This repo has a public copy, github.com/JessieRoeder/vr-physics-lab, published with `tools/public-sync/publish-public.ps1` (private repo only). Write every file so it could be published: no IP addresses, headset serial numbers, server, router or Wi-Fi names, people's names, school details, Unity Cloud IDs or claude.ai links. Those go only in `PRIVATE.md` and `PROGRESS.md`, which are never published. The script's deny list blocks most slips; see `tools/public-sync/README.md`.
+- Write every file so it could be public (github.com/JessieRoeder/vr-physics-lab is the public copy): no IP addresses, headset serial numbers, server, router or Wi-Fi names, people's names, school details, Unity Cloud IDs or claude.ai links. Where `PRIVATE.md` exists, those details go only there and in `PROGRESS.md`, and `tools/public-sync/README.md` explains how the public copy is published.
 - Memory saved by Claude Code stays on the computer it was saved on. Anything a session on another computer needs goes in this file, `PROGRESS.md` or the project plan.
 
 ## Never commit
