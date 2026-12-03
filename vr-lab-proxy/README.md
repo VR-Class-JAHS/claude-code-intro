@@ -136,7 +136,25 @@ Notes:
 - If the router hands the proxy computer a new address each day, only the `proxyUrl` fallback cares. A DHCP reservation in the router keeps it fixed.
 - If headsets can't reach the proxy on the router, look for client (AP) isolation in its settings. It wasn't needed on 2026-11-18.
 
-## Test it (session 1 "done")
+## Tests
+
+Two scripts in `tests/`, run from `vr-lab-proxy`:
+
+**Offline tests** (`test_proxy.py`): about 25 checks in under a second, with no network, API credit or Whisper model. Claude is replaced by a fake, so they test the proxy itself: the token check, what goes to Claude (tools, system prompt, prompt caching), how Claude's errors come back (busy 429, passed-through errors, 502 when Claude can't be reached), `/transcribe`'s checks, the question log, the WAV reader and the discovery signature. Run them after any change to the proxy:
+
+```powershell
+.venv\Scripts\python -m unittest discover -s tests -v
+```
+
+**Live check** (`live_check.py`): tests a running proxy from outside, the way a headset does. It always checks `/health` and that a wrong token is refused (free). `--spend` adds a real question and a `spawn_object` round trip (three short requests, about a cent). It reads the token from `.env`, never prints it, and exits with 0 only if every check passed. `--url` checks another computer's proxy:
+
+```powershell
+.venv\Scripts\python tests\live_check.py
+.venv\Scripts\python tests\live_check.py --spend
+.venv\Scripts\python tests\live_check.py --url http://192.168.1.20:8000
+```
+
+## Test it by hand (session 1 "done")
 
 ```bash
 curl http://localhost:8000/health
