@@ -1,5 +1,5 @@
 #!/bin/sh
-# Restarts NetBird on the exit-node droplet (vr-lab-exit) when it has lost its connection to NetBird's
+# Restarts NetBird on the exit-node droplet when it has lost its connection to NetBird's
 # management service for 3 checks in a row. Run every minute by netbird-watchdog.timer.
 #
 # Why: on 2026-11-20 the droplet's NetBird dropped its management connection ("error reading from

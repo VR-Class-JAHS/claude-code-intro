@@ -1,0 +1,34 @@
+# Text that must never appear in the public repo. One extended regular expression per line (git grep -E),
+# case-sensitive. A publish stops if any shared text file matches. Unity's own YAML files (.asset, .prefab,
+# .unity, .meta, .mat, ...) aren't scanned: they're full of hex IDs that would match by accident.
+# This file is private (tools/public-sync is never published), so it can name the private details.
+
+# IP addresses in private ranges. Documentation examples should use 192.0.2.x, which is reserved for examples.
+(^|[^0-9.])192\.168\.[0-9]{1,3}\.[0-9]{1,3}
+(^|[^0-9.])10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}
+(^|[^0-9.])172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3}
+# Tailscale and NetBird addresses
+(^|[^0-9.])100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}
+
+# Servers, networks and computers
+vr-lab-exit
+NETGEAR_11ac
+ncpsp
+27Q480
+
+# Headset serial numbers (their last four characters)
+046B|08JG|0GPL|04BX|09CB|086R|05VF|04FY|…0996
+
+# Keys, token fingerprints and Unity Cloud IDs
+# A real API key (sk-ant-api03-... is about 100 characters); the sk-ant-... placeholder in .env.example doesn't match.
+sk-ant-[A-Za-z0-9_-]{20,}
+d1424a9e
+b3417d2e-1bf9-42d9-ae86-bce19da1ffd3
+jroeder_unity
+
+# Accounts, the school, and links to private docs
+VR-Class-JAHS
+JAHS
+schools\.nyc\.gov
+JRoeder
+claude\.ai/(code/)?artifact

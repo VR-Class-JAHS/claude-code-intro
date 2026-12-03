@@ -122,7 +122,7 @@ namespace ClaudeLab
 
         /// <summary>
         /// Places a ball or block near the top of a ramp's slope, just above the surface, so it rolls or slides
-        /// down when released. Added 2026-11-20: a student asked to "roll a ball down a ramp" and the ball appeared
+        /// down when released. Added after a student asked to "roll a ball down a ramp" and the ball appeared
         /// in the row beside the ramp, with no way for Claude to move it over.
         /// </summary>
         ToolResult SpawnOnRamp(string type, float mass, string rampName)

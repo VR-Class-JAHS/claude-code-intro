@@ -261,9 +261,9 @@ class QuestionLogTests(unittest.TestCase):
         return [json.loads(line) for line in files[0].read_text(encoding="utf-8").splitlines()]
 
     def test_plain_question(self):
-        questionlog.log_request("10.0.0.5", [{"role": "user", "content": "Drop a ball."}])
+        questionlog.log_request("192.0.2.5", [{"role": "user", "content": "Drop a ball."}])
         [entry] = self.entries()
-        self.assertEqual(entry["headset"], "10.0.0.5")
+        self.assertEqual(entry["headset"], "192.0.2.5")
         self.assertEqual(entry["question"], "Drop a ball.")
 
     def test_lab_state_kept_apart_from_question(self):
@@ -300,15 +300,15 @@ class QuestionLogTests(unittest.TestCase):
 
 class DiscoveryTests(unittest.TestCase):
     def test_signature_matches_documented_format(self):
-        expected = hmac.new(b"secret", b"vr-lab-proxy|192.168.1.20|8000|1700000000", hashlib.sha256).hexdigest()
-        self.assertEqual(discovery.sign("secret", "192.168.1.20", 8000, 1700000000), expected)
+        expected = hmac.new(b"secret", b"vr-lab-proxy|192.0.2.20|8000|1700000000", hashlib.sha256).hexdigest()
+        self.assertEqual(discovery.sign("secret", "192.0.2.20", 8000, 1700000000), expected)
 
     def test_signature_changes_with_each_field(self):
-        base = discovery.sign("secret", "192.168.1.20", 8000, 1700000000)
-        self.assertNotEqual(base, discovery.sign("other", "192.168.1.20", 8000, 1700000000))
-        self.assertNotEqual(base, discovery.sign("secret", "192.168.1.21", 8000, 1700000000))
-        self.assertNotEqual(base, discovery.sign("secret", "192.168.1.20", 8001, 1700000000))
-        self.assertNotEqual(base, discovery.sign("secret", "192.168.1.20", 8000, 1700000001))
+        base = discovery.sign("secret", "192.0.2.20", 8000, 1700000000)
+        self.assertNotEqual(base, discovery.sign("other", "192.0.2.20", 8000, 1700000000))
+        self.assertNotEqual(base, discovery.sign("secret", "192.0.2.21", 8000, 1700000000))
+        self.assertNotEqual(base, discovery.sign("secret", "192.0.2.20", 8001, 1700000000))
+        self.assertNotEqual(base, discovery.sign("secret", "192.0.2.20", 8000, 1700000001))
 
     def test_local_addresses_skip_loopback_and_link_local(self):
         for addr in discovery.local_ipv4_addresses():
